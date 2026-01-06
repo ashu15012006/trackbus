@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#6EA0EB"
+    android:fitsSystemWindows="true">
+
+  <!-- 🔹 Header Bar -->
+  <RelativeLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:padding="20dp"
+      android:layout_alignParentTop="true">
+
+    <ImageButton
+        android:id="@+id/back"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:src="@drawable/arrow_small_left"
+        android:background="@android:color/transparent"
+        android:layout_alignParentStart="true"
+        app:tint="@android:color/white" />
+
+    <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Profile"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white"
+        android:layout_centerInParent="true" />
+  </RelativeLayout>
+
+  <!-- 🔹 Scrollable Content -->
+  <ScrollView
+      android:layout_width="match_parent"
+      android:layout_height="match_parent"
+      android:layout_below="@id/title"
+      android:layout_above="@id/bottomNavigation"
+      android:paddingTop="206dp"
+      android:paddingBottom="16dp"
+      tools:ignore="NotSibling">
+
+    <androidx.cardview.widget.CardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="24dp"
+        android:backgroundTint="@android:color/white"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="10dp">
+
+      <LinearLayout
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:orientation="vertical"
+          android:padding="16dp"
+          android:gravity="center_horizontal">
+
+        <RelativeLayout
+            android:id="@+id/profilesec"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+          <ImageView
+              android:id="@+id/profileImage"
+              android:layout_width="100dp"
+              android:layout_height="100dp"
+              android:src="@drawable/user_black"
+              android:background="@drawable/circle_bg"
+              android:scaleType="centerCrop"
+              android:padding="6dp" />
+
+          <ImageView
+              android:id="@+id/cameraIcon"
+              android:layout_width="32dp"
+              android:layout_height="32dp"
+              android:src="@drawable/camera__2_"
+              android:background="@drawable/camera_bg"
+              android:scaleType="centerInside"
+              android:clickable="true"
+              android:layout_alignBottom="@id/profileImage"
+              android:layout_alignEnd="@id/profileImage"
+              android:layout_marginBottom="6dp"
+              android:layout_marginEnd="6dp"
+              android:elevation="4dp"
+              android:padding="5dp" />
+        </RelativeLayout>
+
+        <TextView
+            android:id="@+id/driverName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Rahul Sharma"
+            android:textSize="20sp"
+            android:textColor="#212121"
+            android:textStyle="bold"
+            android:layout_marginTop="8dp" />
+
+        <!-- 🔹 Role -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical">
+
+          <ImageView
+              android:layout_width="20dp"
+              android:layout_height="20dp"
+              android:src="@drawable/driver_man"
+              android:layout_marginEnd="6dp"
+              app:tint="#424242" />
+
+          <TextView
+              android:id="@+id/role"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Role: Driver"
+              android:textSize="15sp"
+              android:textColor="#424242" />
+        </LinearLayout>
+
+        <!-- 🔹 Bus Number -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical">
+
+          <ImageView
+              android:layout_width="20dp"
+              android:layout_height="20dp"
+              android:src="@drawable/bus"
+              android:layout_marginEnd="6dp"
+              app:tint="#424242" />
+
+          <TextView
+              android:id="@+id/busNumber"
+              android:layout_width="wrap_content"
+              android:layout_height="wrap_content"
+              android:text="Bus: UP 78 AB 1234"
+              android:textSize="15sp"
+              android:textColor="#424242" />
+        </LinearLayout>
+
+        <!-- 🔴 Logout Button -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/logout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="6dp"
+            android:backgroundTint="#FFF3F3">
+
+          <LinearLayout
+              android:layout_width="match_parent"
+              android:layout_height="wrap_content"
+              android:orientation="horizontal"
+              android:padding="12dp"
+              android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/log_out"
+                app:tint="#E53935" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Logout"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="#E53935" />
+          </LinearLayout>
+        </androidx.cardview.widget.CardView>
+      </LinearLayout>
+    </androidx.cardview.widget.CardView>
+  </ScrollView>
+
+  <!-- 🔹 Bottom Navigation -->
+  <com.google.android.material.bottomnavigation.BottomNavigationView
+      android:id="@+id/bottomNavigation"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:layout_alignParentBottom="true"
+      android:background="@color/white"
+      app:menu="@menu/driver_bottom_nav" />
+</RelativeLayout>

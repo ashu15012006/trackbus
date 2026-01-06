@@ -1,5 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+
+    <!-- ✅ Basic Colors -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="red">#F44336</color>
+    <color name="blue">#2196F3</color>
+    <color name="green">#4CAF50</color>
+    <color name="yellow">#FFEB3B</color>
+    <color name="orange">#FF9800</color>
+    <color name="gray">#9E9E9E</color>
+    <color name="light_gray">#D3D3D3</color>
+
+    <!-- Gradients -->
+    <color name="gradient_start">#0D4CAB</color>
+    <color name="gradient_end">#4A90E2</color>
+
+    <!-- Theme Colors -->
+    <color name="primary_blue">#0D4CAB</color>
+    <color name="light_blue_bg">#E3F2FD</color>
+
+    <!-- Text and Cards -->
+    <color name="text_gray">#555555</color>
+    <color name="card_bg">#F5F5F5</color>
+
+    <!-- ✅ Material Themed Colors -->
+    <color name="primary">#007BFF</color>
+    <color name="primary_dark">#0056b3</color>
+    <color name="accent">#FFC107</color>
+    <color name="success">#28a745</color>
+    <color name="danger">#dc3545</color>
+    <color name="warning">#ffc107</color>
+    <color name="info">#17a2b8</color>
+    <color name="blueMid">#3F51B5</color>
+    <color name="text_dark">#212121</color>
+    <color name="text_light">#9E9E9E</color>
+
+    <!-- ✅ Light Versions -->
+    <color name="blue_light">#BBDEFB</color>
+    <color name="green_light">#C8E6C9</color>
+    <color name="red_light">#FFCDD2</color>
+    <color name="yellow_light">#FFF9C4</color>
+
 </resources>

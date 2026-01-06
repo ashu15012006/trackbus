@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="8dp"
+    android:layout_marginHorizontal="12dp"
+    app:cardCornerRadius="16dp"
+    app:cardElevation="6dp"
+    android:background="#FFFFFF">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="15dp">
+
+        <TextView
+            android:id="@+id/tvName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Driver Name: Ashok Kumar"
+            android:textStyle="bold"
+            android:textSize="17sp"
+            android:textColor="#1E88E5"
+            android:layout_marginBottom="6dp" />
+
+        <TextView
+            android:id="@+id/tvBus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bus Number: 102"
+            android:textSize="15sp"
+            android:textColor="#444"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvDriverId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Driver ID: D123"
+            android:textSize="15sp"
+            android:textColor="#444"
+            android:layout_marginBottom="4dp" />
+
+        <TextView
+            android:id="@+id/tvPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Password: ********"
+            android:textSize="15sp"
+            android:textColor="#FF5252" />
+    </LinearLayout>
+</androidx.cardview.widget.CardView>

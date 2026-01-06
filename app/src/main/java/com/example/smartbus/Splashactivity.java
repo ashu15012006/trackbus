@@ -9,19 +9,23 @@ import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.airbnb.lottie.LottieAnimationView;
 
-public class Splashactivity extends AppCompatActivity {
+public class Splashactivity extends BaseActivity {
 
     private static final int SPLASH_DURATION = 3000; // total splash time (3 seconds)
     private static final String TYPEWRITER_TEXT = "Welcome to SmartBus Tracker";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // ✅ Disable dark mode for entire app
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_splashactivity);
@@ -43,8 +47,35 @@ public class Splashactivity extends AppCompatActivity {
 
         // Navigate to MainActivity after splash delay
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            startActivity(new Intent(Splashactivity.this, MainActivity.class));
-            finish(); // finish Splash so user can't go back
+            // Auto-login logic
+            android.content.SharedPreferences prefs = getSharedPreferences("StudentData", MODE_PRIVATE);
+            String studentName = prefs.getString("name", null);
+            String studentRoll = prefs.getString("rollNo", null);
+            if (studentName != null && studentRoll != null) {
+                Intent intent = new Intent(Splashactivity.this, Student_Dashboard.class);
+                startActivity(intent);
+                finish();
+                return;
+            }
+            android.content.SharedPreferences driverPrefs = getSharedPreferences("DriverData", MODE_PRIVATE);
+            String driverId = driverPrefs.getString("driverId", null);
+            if (driverId != null) {
+                Intent intent = new Intent(Splashactivity.this, DriverDashboard.class);
+                intent.putExtra("driverId", driverId);
+                startActivity(intent);
+                finish();
+                return;
+            }
+            android.content.SharedPreferences adminPrefs = getSharedPreferences("AdminData", MODE_PRIVATE);
+            String admin = adminPrefs.getString("admin", null);
+            if (admin != null) {
+                Intent intent = new Intent(Splashactivity.this, AdminDashboardActivity.class);
+                startActivity(intent);
+                finish();
+                return;
+            }
+            startActivity(new Intent(Splashactivity.this, RoleActivity.class));
+            finish();
         }, SPLASH_DURATION);
 
         // Edge-to-edge safe insets

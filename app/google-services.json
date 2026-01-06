@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "185526340503",
+    "project_id": "smartbus-2ac0b",
+    "storage_bucket": "smartbus-2ac0b.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:185526340503:android:d563c55fd4ef53c077d2d2",
+        "android_client_info": {
+          "package_name": "com.example.smartbus"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3J54dqbEmy_i1OVhd0o6ThkZCi7ENAcM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
